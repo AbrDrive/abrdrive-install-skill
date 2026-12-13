@@ -69,11 +69,14 @@ It never asks for a password, key, token or passphrase in the chat. Where a
 secret is needed, it creates it on your server without showing it, or gives
 you a command to run in your own terminal. The skill writes no files on your computer. The skill itself sends nothing to AbrDrive or anyone else. Your AI assistant is a separate product: its provider receives the conversation, which includes your server address, domain, email address and command output, under that provider's own terms. There is no telemetry: the
 only network calls are the download (made on your server), your own server,
-and reading the public docs at docs.abrdrive.com to answer questions.
+and reading two public files on docs.abrdrive.com and www.abrdrive.com to
+answer questions.
 
-You can also ask it questions about AbrDrive; it answers only from the
-public docs at https://docs.abrdrive.com and says so when they do not cover
-the question.
+You can also ask it questions about AbrDrive. It answers only from two public
+files: https://docs.abrdrive.com/llms-full.txt for features, install and
+upgrades, and https://www.abrdrive.com/llms-full.txt for plans, prices and
+what AbrDrive is for. It says so when they do not cover the question, and for
+legal questions it gives you the Terms, Disclaimer and Privacy Policy links.
 
 ## What it does on your server
 
