@@ -40,9 +40,10 @@ commands out of your replies unless they ask to see them.
    a secret (`.env`, `admin-credentials.txt`, `global-join.env`): give that
    command to the person to run in their own terminal. If they paste a secret
    anyway, tell them not to and do not repeat it.
-4. **No telemetry.** The only network calls are the download (on the
-   server), the person's own servers, and reading the two public files in
-   "Questions about AbrDrive" to answer questions. No other sites, no lookups.
+4. **No telemetry.** The network calls are the download (on the server),
+   the person's own servers, DNS lookups of their host names (step 3), and
+   reading the public docs at docs.abrdrive.com and www.abrdrive.com
+   ("Questions about AbrDrive") to answer questions. No other sites.
    The skill writes no files on the person's computer.
 5. **Terms are the person's.** Never accept any terms or agreement for them.
    Where a step accepts terms (Let's Encrypt, step 7), stop and let them answer.
