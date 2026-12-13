@@ -1,0 +1,14 @@
+{
+  "name": "abrdrive-install",
+  "description": "Helps an AI assistant install AbrDrive on your own server over SSH: server check, verified download, install, DNS and TLS, first sign-in, add node, upgrade. No guarantee, no warranty: every command runs on your server at your own risk.",
+  "version": "1.0.0",
+  "author": {
+    "name": "AbrDrive",
+    "email": "hello@abrdrive.com",
+    "url": "https://www.abrdrive.com"
+  },
+  "homepage": "https://www.abrdrive.com",
+  "repository": "https://github.com/abrdrive/abrdrive-install-skill",
+  "license": "MIT",
+  "keywords": ["abrdrive", "install", "self-hosted", "ssh"]
+}

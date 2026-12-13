@@ -1,0 +1,17 @@
+{
+  "name": "abrdrive-install-skill",
+  "owner": {
+    "name": "AbrDrive",
+    "email": "hello@abrdrive.com"
+  },
+  "metadata": {
+    "description": "The AbrDrive install skill. No guarantee, no warranty: every command runs on your server at your own risk."
+  },
+  "plugins": [
+    {
+      "name": "abrdrive-install",
+      "source": "./",
+      "description": "Helps an AI assistant install AbrDrive on your own server over SSH: server check, verified download, install, DNS and TLS, first sign-in, add node, upgrade. No guarantee, no warranty: every command runs on your server at your own risk."
+    }
+  ]
+}
