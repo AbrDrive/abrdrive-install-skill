@@ -3,8 +3,10 @@
 A skill for Claude Code and other AI coding assistants that installs AbrDrive
 on your own Linux server. You talk to your assistant; it connects to your
 server over SSH, checks it, downloads AbrDrive, runs the AbrDrive installer
-and takes you to your first sign-in. Later it can add a storage server or
-upgrade AbrDrive to a new version the same way.
+and takes you to your first sign-in. Later it can add a storage server,
+upgrade AbrDrive, go back one version, or change settings that hold no
+secret (languages, legal pages, share domains) the same way. Passwords and
+keys you always enter in your own terminal.
 
 **No guarantee, no warranty.** This skill only helps an AI assistant install AbrDrive on your own server. It comes with no warranty and no guarantee: every command runs on your server, at your own risk, and you stay responsible for the server, your data and your backups. AbrDrive itself is covered by its [Terms](https://www.abrdrive.com/en/terms), [Disclaimer](https://www.abrdrive.com/en/disclaimer) and [Privacy Policy](https://www.abrdrive.com/en/privacy).
 
@@ -79,7 +81,7 @@ The skill asks you for:
 - whether you accept the Let's Encrypt Subscriber Agreement for your HTTPS
   certificates (your decision; it never answers for you).
 
-It asks for your go-ahead once before it starts, stops again before anything risky, and shows any command when you ask. Risky means: accepting an agreement or the AbrDrive Terms, deleting anything, something already using ports 80 or 443, an untested operating system, a firewall change on a non-standard SSH port, an existing AbrDrive install, and every retry after a failure. An upgrade or a new storage server gets its own go-ahead. Say "show commands" at any time to see and approve each command before it runs.
+It asks for your go-ahead once before it starts, stops again before anything risky, and shows any command when you ask. Risky means: accepting an agreement or the AbrDrive Terms, deleting anything, something already using ports 80 or 443, an untested operating system, a firewall change on a non-standard SSH port, an existing AbrDrive install, and every retry after a failure. An upgrade, a new storage server, going back one version and every settings change each get their own go-ahead. Say "show commands" at any time to see and approve each command before it runs.
 
 It never asks for a password, key, token or passphrase in the chat. Where a
 secret is needed, it creates it on your server without showing it, or gives
@@ -122,6 +124,7 @@ Ask for an upgrade. The skill checks the installed version, downloads and
 verifies the new one, unpacks it over the old one (your settings are kept)
 and runs the installer again. With several servers it does the main server
 first, then each storage server. If an upgrade fails midway, the installer tries to put the previous version back; run the health check to confirm, and keep your own backup or snapshot.
+Going back one version does not put the database back; take a backup or snapshot first.
 
 ## Limits
 

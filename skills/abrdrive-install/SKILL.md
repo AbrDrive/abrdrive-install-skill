@@ -34,7 +34,8 @@ commands out of your replies unless they ask to see them.
    - every retry after a failure;
    - an existing AbrDrive install (that is an upgrade: "Upgrade" has its own
      go-ahead). Upgrade and "Add a storage node" each need their own
-     go-ahead; an earlier one never carries over.
+     go-ahead; an earlier one never carries over;
+   - going back one version, and every settings change.
 3. **No secrets in the chat.** Never ask for a password, key, token, SSH key
    or passphrase, and never print one. Never run a command whose output holds
    a secret (`.env`, `admin-credentials.txt`, `global-join.env`): give that
@@ -246,7 +247,7 @@ is up, offer to delete `/root/abrdrive-admin.env` (the password is kept in
 
 Email is not set in this mode; the installer lists it under `NEEDS YOU`.
 The person sets email (SMTP or Mailgun) and optional sign-in or import keys
-in their own terminal: `ssh -t -p PORT USER@HOST 'cd /opt/abrdrive && sudo bash configure.sh'`.
+in their own terminal (they hold secrets; see "Change settings later"): `ssh -t -p PORT USER@HOST 'cd /opt/abrdrive && sudo bash configure.sh'`.
 
 ### 8. First sign-in
 
@@ -349,9 +350,40 @@ Existing users stay on their server; new users are spread over the nodes.
    bundle; before each node, copy a fresh `global-join.env` from the main
    server (Add a node, step 4).
 
-Going back one version (asks before it acts): the person runs
-`ssh -t -p PORT USER@HOST 'cd /opt/abrdrive && sudo bash configure.sh --rollback'`. The
-database does not go back.
+Going back one version: first show what it would do (read-only; it prints the
+plan and stops because no answer is given):
+`R "cd /opt/abrdrive && SUDO bash configure.sh --rollback </dev/null"`.
+`nothing to roll back to` means only one version was ever installed. Otherwise
+tell them which version it goes back to and which services restart, and that
+the database does not go back, so they should have a backup or snapshot first. Ask (its own yes), then run:
+`R "SUDO systemd-run --unit=abrdrive-rollback -p RemainAfterExit=yes --working-directory=/opt/abrdrive /bin/bash /opt/abrdrive/configure.sh --rollback --yes"`
+and watch `abrdrive-rollback`.
+
+## Change settings later
+
+You may change settings that hold no secret: Languages, Legal pages and Share
+domains. Anything with a password, key or token (administrator, email, SMS,
+sign-in providers, cloud imports, chat, Bitly) the person changes in their own
+terminal: `ssh -t -p PORT USER@HOST 'cd /opt/abrdrive && sudo bash configure.sh'`.
+
+configure.sh takes numbered answers on its input in plain mode. First list
+the menu (read-only; it stops when the input ends):
+`R "cd /opt/abrdrive && SUDO env UI_FORCE_PLAIN=1 bash configure.sh </dev/null"`.
+Numbers differ by server role, so always read them first; open one of these
+three sections (Languages, Legal pages, Share domains) the same way to see its
+own questions; never open a section that holds a secret, its questions can
+show the saved value. Then tell the person exactly what will
+change and ask (its own yes). Then send all answers in one run, one per
+line: the section's number, its answers (and its Back number if it showed a
+menu of its own), the APPLY number, `y`, and the Quit number:
+`R "printf '%s\n' A1 A2 A3 | SUDO env UI_FORCE_PLAIN=1 bash configure.sh"`.
+It has to be one run: each answer is saved at once, but only APPLY in the
+same run restarts the services. A number not on the menu silently picks the
+first item, so use the numbers from the listing you just read, and check the
+output: the section headings and the `recreated:` line must show only what
+you meant. If anything else changed, tell the person exactly what.
+Apply recreates the services named in its question; it is not meant to touch user files or the database.
+Check the result with the health check.
 
 ## Questions about AbrDrive
 
