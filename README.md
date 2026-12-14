@@ -45,6 +45,17 @@ On recent Claude Code versions one line does both:
 /plugin install abrdrive-install --marketplace abrdrive/abrdrive-install-skill
 ```
 
+## Add it to Codex CLI or Gemini CLI
+
+This skill was built and run in Claude Code. For Codex CLI and Gemini CLI we
+offer it in the skills folder their own documentation names
+(`~/.agents/skills`); we have not tested it there.
+
+```
+git clone https://github.com/abrdrive/abrdrive-install-skill
+mkdir -p ~/.agents/skills && cp -r abrdrive-install-skill/skills/abrdrive-install ~/.agents/skills/
+```
+
 Other assistants that read skills can use
 `skills/abrdrive-install/SKILL.md` directly.
 
@@ -57,7 +68,7 @@ The skill asks you for:
 
 - the server address, SSH port and SSH user;
 - the AbrDrive version;
-- a short name for the server;
+- a short name for the server (the one on your licence, if you have one);
 - your domain, the administrator's email address, and the address of your own
   Terms of Use and Disclaimer pages;
 - whether you want the server admin tools (Portainer, pgAdmin, Webmin);
