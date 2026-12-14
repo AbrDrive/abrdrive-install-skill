@@ -47,14 +47,18 @@ On recent Claude Code versions one line does both:
 
 ## Add it to Codex CLI or Gemini CLI
 
-This skill was built and run in Claude Code. For Codex CLI and Gemini CLI we
-offer it in the skills folder their own documentation names
-(`~/.agents/skills`); we have not tested it there.
+We have tested the skill with Claude Code. Codex CLI and Gemini CLI also read
+skills, from the folder `~/.agents/skills` according to their own
+documentation; we have not tested the skill with them. To try it there, copy
+the skill into that folder:
 
 ```
 git clone https://github.com/abrdrive/abrdrive-install-skill
 mkdir -p ~/.agents/skills && cp -r abrdrive-install-skill/skills/abrdrive-install ~/.agents/skills/
 ```
+
+Then start Codex CLI or Gemini CLI and ask it to install AbrDrive on your
+server.
 
 Other assistants that read skills can use
 `skills/abrdrive-install/SKILL.md` directly.
