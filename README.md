@@ -1,7 +1,7 @@
 # AbrDrive install skill
 
-A skill for Claude Code and other AI coding assistants that installs AbrDrive
-on your own Linux server. You talk to your assistant; it connects to your
+A skill made for AI coding assistants such as Claude Code, Codex CLI and
+Gemini CLI, that installs AbrDrive on your own Linux server. You talk to your assistant; it connects to your
 server over SSH, checks it, downloads AbrDrive, runs the AbrDrive installer
 and takes you to your first sign-in. Later it can add a storage server,
 upgrade AbrDrive, go back one version, or change settings that hold no
@@ -25,7 +25,12 @@ This repository contains only a helper skill for installing AbrDrive, released u
 - The AbrDrive version number from your download details. If you do not have
   one, write to hello@abrdrive.com.
 
-## Add it to Claude Code
+## Add it to your assistant
+
+Tested with Claude Code. Codex CLI and Gemini CLI read the same skill format;
+we have not tested it with them.
+
+### Claude Code
 
 From a terminal:
 
@@ -47,12 +52,10 @@ On recent Claude Code versions one line does both:
 /plugin install abrdrive-install --marketplace abrdrive/abrdrive-install-skill
 ```
 
-## Add it to Codex CLI or Gemini CLI
+### Codex CLI and Gemini CLI
 
-We have tested the skill with Claude Code. Codex CLI and Gemini CLI also read
-skills, from the folder `~/.agents/skills` according to their own
-documentation; we have not tested the skill with them. To try it there, copy
-the skill into that folder:
+They read skills from the folder `~/.agents/skills`, according to their own
+documentation. Copy the skill there:
 
 ```
 git clone https://github.com/abrdrive/abrdrive-install-skill
@@ -62,8 +65,10 @@ mkdir -p ~/.agents/skills && cp -r abrdrive-install-skill/skills/abrdrive-instal
 Then start Codex CLI or Gemini CLI and ask it to install AbrDrive on your
 server.
 
-Other assistants that read skills can use
-`skills/abrdrive-install/SKILL.md` directly.
+### Other assistants
+
+Assistants that read skills can use `skills/abrdrive-install/SKILL.md`
+directly.
 
 ## How to use it
 
