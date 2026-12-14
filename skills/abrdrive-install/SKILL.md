@@ -212,7 +212,12 @@ ask before running it again; re-runs are safe). Pass on the `NEEDS YOU` list.
 
 ### 7. Install
 
-Three questions before the install, each the person's own answer:
+Four questions before the install, each the person's own answer:
+
+- **Server name.** NODE_NAME is this server's short name in AbrDrive and in
+  a licence. Suggest the first label of DOMAIN (`drive` for
+  `drive.example.com`); if they already have an AbrDrive licence, use the
+  name it lists. Without it the server is named `n1`.
 
 - **HTTPS certificates.** The installer gets free Let's Encrypt certificates,
   which accepts the Let's Encrypt Subscriber Agreement
@@ -229,7 +234,7 @@ Three questions before the install, each the person's own answer:
   Wait for their clear yes, then run:
 
 ```
-R "SUDO systemd-run --unit=abrdrive-install -p RemainAfterExit=yes -p EnvironmentFile=-/root/abrdrive-admin.env --setenv=HOME=/root --setenv=BASE_DOMAIN=DOMAIN --setenv=LEGAL_BASE_URL=LEGAL_URL --setenv=ABRDRIVE_ADMIN_EMAIL=EMAIL --working-directory=/opt/abrdrive /bin/bash /opt/abrdrive/install.sh --unattended --role single"
+R "SUDO systemd-run --unit=abrdrive-install -p RemainAfterExit=yes -p EnvironmentFile=-/root/abrdrive-admin.env --setenv=HOME=/root --setenv=BASE_DOMAIN=DOMAIN --setenv=LEGAL_BASE_URL=LEGAL_URL --setenv=ABRDRIVE_ADMIN_EMAIL=EMAIL --setenv=NODE_NAME=NODE_NAME --working-directory=/opt/abrdrive /bin/bash /opt/abrdrive/install.sh --unattended --role single"
 ```
 
 Watch `abrdrive-install`; it takes about ten minutes or more. Success ends

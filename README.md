@@ -57,6 +57,7 @@ The skill asks you for:
 
 - the server address, SSH port and SSH user;
 - the AbrDrive version;
+- a short name for the server;
 - your domain, the administrator's email address, and the address of your own
   Terms of Use and Disclaimer pages;
 - whether you want the server admin tools (Portainer, pgAdmin, Webmin);
