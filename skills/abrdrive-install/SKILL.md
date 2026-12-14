@@ -74,8 +74,9 @@ command you give them (ask for the key file path; never its content).
   - `R "SUDO journalctl -u U -o cat --no-pager -n 40"`
 
   `active/exited` with status 0 means done; `failed` means read the log.
-  Before starting a unit again, and only if it is `exited` or `failed`:
-  `R "SUDO systemctl stop U; SUDO systemctl reset-failed U"`.
+  Before every `systemd-run`, check its unit `U` first (a reused server may
+  still hold one from an earlier run). Only if it is `exited` or `failed`:
+  `R "SUDO systemctl stop U; SUDO systemctl reset-failed U 2>/dev/null; true"`.
 
 ## Values
 
@@ -173,7 +174,7 @@ Steps 4 to 6 then run without further questions, except the stops in rule 2.
 
 
 ```
-R "mkdir -p ~/abrdrive-download && cd ~/abrdrive-download && curl -fLO https://download.abrdrive.com/bundles/VERSION/BUNDLE.sha256 && curl -fLO https://download.abrdrive.com/bundles/VERSION/BUNDLE"
+R "mkdir -p ~/abrdrive-download && cd ~/abrdrive-download && curl -fsSLO https://download.abrdrive.com/bundles/VERSION/BUNDLE.sha256 && curl -fsSLO https://download.abrdrive.com/bundles/VERSION/BUNDLE"
 ```
 
 A 404 means the version is wrong. `curl: (6) Could not resolve host` means
@@ -295,17 +296,22 @@ one `R2`.
    with the first server's keys straight from server to server (it never
    passes through this chat or your computer), and register the new server
    on the first one. About 20 minutes. Say 'show commands' at any time.
-   Shall I start?" Then on R2: steps 4, 5 and 6 above.
+   Shall I start?" Then on R2: steps 4, 5 and 6 above, with R2's own PORT,
+   USER and SUDO; if R2's SSH port is not 22, the firewall stop in step 6
+   applies to R2 too.
 4. Copy the join file `FILE` = `/opt/abrdrive/global-join.env` from R1 to R2
    without it touching the chat or a local disk (it holds keys).
    First read its hash on R1 (read-only; a hash is not a secret):
    `R1 "SUDO sha256sum FILE"` gives `HASH` (`^[0-9a-f]{64}$`): copy the 64 characters exactly into the next command. Then copy; the target is
-   replaced only when the hash matches:
+   replaced only when the hash matches (each side uses its own `SUDO`: empty
+   for `root`, `sudo -n` otherwise):
    `ssh -T -o BatchMode=yes [-p PORT1] USER1@HOST1 "SUDO cat FILE" | ssh -T -o BatchMode=yes [-p PORT2] USER2@HOST2 "SUDO sh -c 'umask 077; cat > FILE.new && echo \"HASH  FILE.new\" | sha256sum -c --quiet && mv FILE.new FILE || { rm -f FILE.new; echo copy failed; exit 1; }'"`
 5. Let's Encrypt: ask as in step 7. Then run on R2:
    `R2 "SUDO systemd-run --unit=abrdrive-install -p RemainAfterExit=yes --setenv=HOME=/root --setenv=NODE_DOMAIN=NODE_DOMAIN --setenv=NODE_NAME=NODE_NAME --working-directory=/opt/abrdrive /bin/bash /opt/abrdrive/install.sh --unattended --role node --join /opt/abrdrive/global-join.env"`.
    Success: `Node NODE_NAME is up`. It writes `/opt/abrdrive/node-register.json`.
-6. Copy `FILE` = `/opt/abrdrive/node-register.json` from R2 to R1 the same way as in 4, then
+6. Copy `FILE` = `/opt/abrdrive/node-register.json` from R2 to R1 the same way as in 4: read
+   its hash on R2 first (`R2 "SUDO sha256sum FILE"`), then copy with R2 as the
+   source and R1 as the target. Then
    run on R1: `R1 "cd /opt/abrdrive && SUDO bash configure.sh --add-node /opt/abrdrive/node-register.json"`.
    Success shows `node 'NODE_NAME' registered`.
 7. Check: `R1 "cd /opt/abrdrive && SUDO bash configure.sh --list-nodes"` and the health
